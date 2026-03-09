@@ -23,8 +23,6 @@ class User(Base):
 
     # Relationships
     posts = relationship("Post", back_populates="user")
-    # likes = relationship("Like", back_populates="user")
-    # comments = relationship("Comment", back_populates="user")
     notifications = relationship("Notification", back_populates="user")
     following = relationship(
         "Follower",
@@ -86,29 +84,3 @@ class Follower(Base):
         foreign_keys=[following_id],
         back_populates="followers"
     )
-
-
-# class Comment(Base):
-#     __tablename__ = "comments"
-
-#     Comment_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-#     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"))
-#     post_id = Column(UUID(as_uuid=True), ForeignKey("posts.id"))
-#     content = Column(Text)
-#     created_at = Column(DateTime(timezone=True), server_default=func.now())
-#     user = relationship("User", back_populates="comments")
-#     post = relationship("Post", back_populates="comments")
-
-
-
-    # class Like(Base):
-#     __tablename__ = "likes"
-
-#     like_id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-#     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"))
-#     post_id = Column(UUID(as_uuid=True), ForeignKey("posts.id"))
-#     is_like = Column(Boolean, default=False)
-#     created_at = Column(DateTime(timezone=True), server_default=func.now())
-#     updated_at = Column(DateTime(timezone=True), server_default=func.now())
-#     user = relationship("User", back_populates="likes")
-#     post = relationship("Post", back_populates="likes")
